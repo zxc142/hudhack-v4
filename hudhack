@@ -212,6 +212,14 @@ do
 		["Snow pauses when the menu closes."] = "Снег замирает при закрытии меню.",
 		["Controls"] = "Управление",
 		["Click the value to cycle forward or the left arrow to go back."] = "Нажмите на значение для смены. Стрелка слева вернёт предыдущее.",
+		["Firelight"] = "Огоньки",
+		["Snowfall"] = "Снегопад",
+		["Storm"] = "Гроза",
+		["Glow"] = "Свечение",
+		["Light trails"] = "Световые шлейфы",
+		["Reset"] = "Сброс",
+		["Pause"] = "Пауза",
+		["Resume"] = "Продолжить",
 		["World particles"] = "Частицы в мире",
 		["Fireflies"] = "Светлячки",
 		["Embers"] = "Искры",
@@ -628,22 +636,22 @@ do
 
 	function menu:init(tabs)
 		local Border = newObject("Frame", {
-			BackgroundColor3 = Color3.fromRGB(60, 60, 60);
-			BorderColor3 = Color3.fromRGB(12, 12, 12);
+			BackgroundColor3 = Color3.fromRGB(73,91,119);
+			BorderColor3 = Color3.fromRGB(9,13,22);
 			Position = UDim2.new(0, 500, 0, 300);
 			Size = UDim2.new(0, 658, 0, 558);
 			Parent = _screenGui
 		})
 		local Border2 = newObject("Frame", {
-			BackgroundColor3 = Color3.fromRGB(40, 40, 40);
-			BorderColor3 = Color3.fromRGB(40, 40, 40);
+			BackgroundColor3 = Color3.fromRGB(36,46,66);
+			BorderColor3 = Color3.fromRGB(36,46,66);
 			Position = UDim2.new(0, 2, 0, 2);
 			Size = UDim2.new(1, -4, 1, -4);
 			Parent = Border;
 		})
 		local Background = newObject("ImageLabel", {
 			BackgroundColor3 = Color3.fromRGB(255, 255, 255);
-			BorderColor3 = Color3.fromRGB(60, 60, 60);
+			BorderColor3 = Color3.fromRGB(73,91,119);
 			Position = UDim2.new(0, 3, 0, 3);
 			Size = UDim2.new(1, -6, 1, -6);
 			Image = "rbxassetid://15453092054";
@@ -652,7 +660,7 @@ do
 			Parent = Border2
 		})
 		local TabHolder = newObject("Frame", {
-			BackgroundColor3 = Color3.fromRGB(12, 12, 12);
+			BackgroundColor3 = Color3.fromRGB(9,13,22);
 			BackgroundTransparency = 1.000;
 			BorderColor3 = Color3.fromRGB(0, 0, 0);
 			BorderSizePixel = 0;
@@ -666,7 +674,7 @@ do
 			Parent = TabHolder
 		})
 		local TopGap = newObject("Frame", {
-			BackgroundColor3 = Color3.fromRGB(12, 12, 12);
+			BackgroundColor3 = Color3.fromRGB(9,13,22);
 			BorderColor3 = Color3.fromRGB(0, 0, 0);
 			BorderSizePixel = 0;
 			Size = UDim2.new(0, 73, 0, 14);
@@ -681,7 +689,7 @@ do
 			Parent = TopGap
 		})
 		local TopSideFix2 = newObject("Frame", {
-			BackgroundColor3 = Color3.fromRGB(40, 40, 40);
+			BackgroundColor3 = Color3.fromRGB(36,46,66);
 			BorderColor3 = Color3.fromRGB(0, 0, 0);
 			BorderSizePixel = 0;
 			Position = UDim2.new(1, 0, 0, 0);
@@ -689,7 +697,7 @@ do
 			Parent = TopSideFix
 		})
 		local BottomGap = newObject("Frame", {
-			BackgroundColor3 = Color3.fromRGB(12, 12, 12);
+			BackgroundColor3 = Color3.fromRGB(9,13,22);
 			BorderColor3 = Color3.fromRGB(0, 0, 0);
 			BorderSizePixel = 0;
 			Position = UDim2.new(0, 0, 1, -22);
@@ -705,7 +713,7 @@ do
 			Parent = BottomGap
 		})
 		local BottomSideFix2 = newObject("Frame", {
-			BackgroundColor3 = Color3.fromRGB(40, 40, 40);
+			BackgroundColor3 = Color3.fromRGB(36,46,66);
 			BorderColor3 = Color3.fromRGB(0, 0, 0);
 			BorderSizePixel = 0;
 			Position = UDim2.new(1, 0, 0, 0);
@@ -714,7 +722,7 @@ do
 		})
 		local TopBar_2 = newObject("ImageLabel", {
 			BackgroundColor3 = Color3.fromRGB(255, 255, 255);
-			BorderColor3 = Color3.fromRGB(12, 12, 12);
+			BorderColor3 = Color3.fromRGB(9,13,22);
 			Position = UDim2.new(0, 1, 0, 1);
 			Size = UDim2.new(1, -2, 0, 2);
 			ZIndex = 2;
@@ -765,7 +773,7 @@ do
 		}
 
         local Button = newObject("Frame", {
-            BackgroundColor3 = Color3.fromRGB(12, 12, 12);
+            BackgroundColor3 = Color3.fromRGB(9,13,22);
             BorderColor3 = Color3.fromRGB(0, 0, 0);
             BorderSizePixel = 0;
             Size = UDim2.new(0, 73, 0, 64);
@@ -782,7 +790,7 @@ do
             Parent = Button
         })
         local BottomBar2 = newObject("Frame", {
-            BackgroundColor3 = Color3.fromRGB(40, 40, 40);
+            BackgroundColor3 = Color3.fromRGB(36,46,66);
             BorderColor3 = Color3.fromRGB(0, 0, 0);
             BorderSizePixel = 0;
             Position = UDim2.new(0, 0, 0, -1);
@@ -812,7 +820,7 @@ do
             Parent = Button
         })
         local TopBar2 = newObject("Frame", {
-            BackgroundColor3 = Color3.fromRGB(40, 40, 40);
+            BackgroundColor3 = Color3.fromRGB(36,46,66);
             BorderColor3 = Color3.fromRGB(0, 0, 0);
             BorderSizePixel = 0;
             Position = UDim2.new(0, 0, 0, 1);
@@ -829,7 +837,7 @@ do
             Parent = Button
         })
         local SideBar2 = newObject("Frame", {
-            BackgroundColor3 = Color3.fromRGB(40, 40, 40);
+            BackgroundColor3 = Color3.fromRGB(36,46,66);
             BorderColor3 = Color3.fromRGB(0, 0, 0);
             BorderSizePixel = 0;
             Position = UDim2.new(1, 0, 0, 0);
@@ -913,14 +921,14 @@ do
 
 	function tab:newSection(info)
 		local Section = newObject("Frame", {
-			BackgroundColor3 = Color3.fromRGB(12, 12, 12);
+			BackgroundColor3 = Color3.fromRGB(9,13,22);
 			BorderColor3 = Color3.fromRGB(0, 0, 0);
 			BorderSizePixel = 0;
 			Size = UDim2.new(0.5, -9, info.scale, -9);
 			Parent = self.frame
 		})
 		local Inside = newObject("Frame", {
-			BackgroundColor3 = Color3.fromRGB(40, 40, 40);
+			BackgroundColor3 = Color3.fromRGB(36,46,66);
 			BorderColor3 = Color3.fromRGB(0, 0, 0);
 			BorderSizePixel = 0;
 			Position = UDim2.new(0, 1, 0, 1);
@@ -1121,23 +1129,23 @@ local window = menu:init(
 local rage = window:getTab(1)
 
 local palette = {
-	Lime = Color3.fromRGB(165,203,72),
-	Gold = Color3.fromRGB(249,202,67),
-	Ice = Color3.fromRGB(90,197,245),
-	Rose = Color3.fromRGB(255,75,170),
+	Lime = Color3.fromRGB(169,230,106),
+	Gold = Color3.fromRGB(255,203,106),
+	Ice = Color3.fromRGB(110,216,255),
+	Rose = Color3.fromRGB(255,111,163),
 }
 
 -- One source of defaults for HUD, editable swatches and renderer fallbacks.
 local visual = {
-    name = "F6F5EE", box = "CAD8EB", boxFill = "51668C",
-    health = "A8DC52", healthText = "8EE8B8", low = "FF5354", mid = "FFCA54",
-    distance = "A3B5D3", weapon = "FFE1AB", tracer = "73C9EC",
-    exposed = "90CC63", exposedEdge = "85FFE1",
-    covered = "849BDC", coveredEdge = "ADCFFF",
-    gun = "E6B876", arms = "6ED9CA", bullet = "B6E9FF", hit = "FFF5E7",
-    hemp = "9DD670", stone = "C4CBD6", sulfur = "F6D15D", iron = "E29664", raid = "FF7165",
-    fov = "E8E8EB", fovFill = "504C68", snap = "DF8CB2",
-    ambient = "827993", outdoor = "A5B6CF",
+    name = "F4FAFF", box = "99DFFF", boxFill = "416BA7",
+    health = "53E9AC", healthText = "C4FFEA", low = "FF586D", mid = "FFC46A",
+    distance = "B0C6E5", weapon = "FFE4B8", tracer = "7BDEFF",
+    exposed = "55E5CA", exposedEdge = "C1FFF6",
+    covered = "A28AFF", coveredEdge = "DCCFFF",
+    gun = "FFC38F", arms = "78DFFF", bullet = "D0F6FF", hit = "FFF4CB",
+    hemp = "80E7A8", stone = "C9D9F0", sulfur = "FFDD67", iron = "FFA577", raid = "FF657D",
+    fov = "D5F0FF", fovFill = "394E81", snap = "FF93C4",
+    ambient = "827FA2", outdoor = "AFC9E7",
 }
 local tint = {}
 for key, hex in pairs(visual) do tint[key] = Color3.fromHex(hex) end
@@ -1160,8 +1168,8 @@ do
     for _, name in ipairs({"SmoothPlastic", "Metal", "Neon", "ForceField", "Glass"}) do
         finish(name, Enum.Material[name])
     end
-    finish("Chrome", Enum.Material.SmoothPlastic, 0.58)
-    finish("Ghost", Enum.Material.SmoothPlastic, 0.12, 0.52)
+    finish("Chrome", Enum.Material.SmoothPlastic, 0.38)
+    finish("Ghost", Enum.Material.SmoothPlastic, 0.08, 0.46)
     finish("Carbon", Enum.Material.Fabric, 0)
     finish("Pearl", Enum.Material.SmoothPlastic, 0.22)
     finish("Pulse", Enum.Material.Neon, 0)
@@ -1173,7 +1181,7 @@ do
 
     local darkTint, pearl = Color3.fromHex("080B13"), Color3.fromHex("F4F7FF")
     function chamsStyles.pulse(now)
-        return 0.68 + 0.32 * math.sin(now * (2 * math.pi / 2.4))
+        return 0.78 + 0.22 * math.sin(now * (2 * math.pi / 3.2))
     end
     function chamsStyles.color(style, base, secondary, now)
         if style == "Carbon" then return base:Lerp(darkTint, 0.86) end
@@ -1192,8 +1200,8 @@ do
 end
 
 local showMark = true
-local ink = Color3.fromRGB(208,208,208)
-local dim = Color3.fromRGB(145,145,145)
+local ink = Color3.fromRGB(225,233,248)
+local dim = Color3.fromRGB(154,170,196)
 
 -- Shared HUD surfaces and watermark sweep.
 local uiFx = {animated = true}
@@ -1214,11 +1222,11 @@ do
 		return uiFx.sweep(bar)
 	end
 	function uiFx.surface(parent, opacity)
-		parent.BackgroundColor3 = Color3.fromRGB(24,24,32)
+		parent.BackgroundColor3 = Color3.fromRGB(30,39,58)
 		parent.BackgroundTransparency = 1 - opacity
 		new("UICorner", {CornerRadius = UDim.new(0,4), Parent = parent})
-		new("UIGradient", {Rotation = 90, Color = ColorSequence.new(white,Color3.fromRGB(124,127,148)), Parent = parent})
-		return new("UIStroke", {Thickness = 1, Color = Color3.fromRGB(89,86,103), Transparency = 0.55,
+		new("UIGradient", {Rotation = 90, Color = ColorSequence.new(white,Color3.fromRGB(106,116,146)), Parent = parent})
+		return new("UIStroke", {Thickness = 1, Color = Color3.fromRGB(116,154,202), Transparency = 0.55,
 			ApplyStrokeMode = Enum.ApplyStrokeMode.Border, Parent = parent})
 	end
 	function uiFx.theme()
@@ -1271,13 +1279,13 @@ end
 local function button(parent,text,x,y,w)
 	local b = utility.newObject("TextButton", {
 		AutoButtonColor = false, Text = "", Font = Enum.Font.SourceSansBold,
-		TextSize = 14, TextColor3 = ink, BackgroundColor3 = Color3.fromRGB(45,45,45),
+		TextSize = 14, TextColor3 = ink, BackgroundColor3 = Color3.fromRGB(44,56,78),
 		BorderColor3 = Color3.new(0,0,0), Position = UDim2.fromOffset(x,y),
 		Size = UDim2.fromOffset(w,22), Parent = parent,
 	})
 	bevel(b,255,194)
 	b.MouseEnter:Connect(function() b.BackgroundColor3 = Color3.fromRGB(56,56,56) end)
-	b.MouseLeave:Connect(function() b.BackgroundColor3 = Color3.fromRGB(45,45,45) end)
+	b.MouseLeave:Connect(function() b.BackgroundColor3 = Color3.fromRGB(44,56,78) end)
 	return locale.bind(b, text)
 end
 
@@ -1309,7 +1317,7 @@ bevel(track,190,255)
 local fill = utility.newObject("Frame", {BorderSizePixel = 0,Parent = track})
 bevel(fill,255,165)
 local function renderBlur()
-	blurTick.BackgroundColor3 = blurOn and accent or Color3.fromRGB(60,60,60)
+	blurTick.BackgroundColor3 = blurOn and accent or Color3.fromRGB(73,91,119)
 	fill.BackgroundColor3 = blurOn and accent or dim
 	fill.Size = UDim2.fromScale(blurStrength / 32,1)
 	caption.TextColor3 = blurOn and ink or dim
@@ -1399,7 +1407,7 @@ local function createHud()
 	end
 
 	local regular, bold = Enum.Font.SourceSans, Enum.Font.SourceSansBold
-	local white = Color3.fromRGB(234, 232, 238)
+	local white = Color3.fromRGB(239,246,255)
 	local function measure(value, size, font)
 		return textService:GetTextSize(value, size, font, Vector2.new(4096, 100)).X
 	end
@@ -1821,8 +1829,8 @@ local function createPanels()
 	local world = game:GetService("Workspace")
 	local player = game:GetService("Players").LocalPlayer
 	local screen = window.frame.Parent
-	local dark = Color3.fromRGB(15,15,15)
-	local gray = Color3.fromRGB(54,54,54)
+	local dark = Color3.fromRGB(14,19,30)
+	local gray = Color3.fromRGB(51,64,87)
 	local function listen(signal, fn)
 		table.insert(connections, signal:Connect(fn))
 	end
@@ -2230,7 +2238,7 @@ local function createPanels()
 		Text="", Active=true, AutoButtonColor=false, BackgroundTransparency=1, Visible=false,
 		Size=UDim2.fromScale(1,1), ZIndex=30, Parent=screen,
 	})
-	local popup = drawRect(screen,0,0,134,94,Color3.fromRGB(25,25,25))
+	local popup = drawRect(screen,0,0,134,94,Color3.fromRGB(23,31,46))
 	popup.Name="BindModes"
 	popup.BorderSizePixel=1
 	popup.BorderColor3=Color3.new(0,0,0)
@@ -2657,8 +2665,8 @@ local function createPanels()
 		local open=main:action("Particle settings  >",function() api.particlePage(true) end)
 
 		local shapes=panel(5,"Shapes and colors",false,0,504)
-		local fieldPanel=panel(5,"Particle field",true,0,302)
-		local actions=panel(5,"Particle controls",true,314,190)
+		local fieldPanel=panel(5,"Particle field",true,0,316)
+		local actions=panel(5,"Particle controls",true,326,178)
 		local pages={shapes.frame,fieldPanel.frame,actions.frame}
 		local hidden={}
 		local expanded=false
@@ -2682,6 +2690,16 @@ local function createPanels()
 			end
 			for _,frame in ipairs(pages) do frame.Visible=show end
 		end
+	local presets={
+		{name="Aurora",colors={"A9F2B1","93CFFF","82E5EB","FFE997","FD9569","CEE5FF","A1E2FF"},
+			counts={28,5,34,32,0,0,0},wind=1,speed=83},
+		{name="Firelight",colors={"FF9658","FFBB72","FFBE75","FFEC91","FA6932","FFEBD2","FFBB88"},
+			counts={10,0,12,30,48,0,0},wind=2,speed=110},
+		{name="Snowfall",colors={"C9DDFF","B9CCFF","D9EEFC","FFEDB0","F2A888","E8F7FF","93BCFF"},
+			counts={8,0,22,10,0,90,0},wind=-3,speed=72},
+		{name="Storm",colors={"6996DC","ABACFF","87BEFF","70C4DF","FFA25A","D2EDFF","86BDED"},
+			counts={0,10,22,0,0,0,72},wind=6,speed=106},
+	}
 		local groups={}
 		local function layer(kind,name,id,hex,defaultOn,count,limit)
 			local toggle=shapes:check(name,defaultOn,id,hex)
@@ -2695,20 +2713,59 @@ local function createPanels()
 		layer("ember","Embers","ambientEmbers","FF9856",true,20,56)
 		layer("snow","Snowflakes","ambientSnow","DCF1FF",false,72,90)
 		layer("rain","Rain","ambientRain","95C7F3",false,60,72)
-		shapes:note("Click a color to open the palette or enter a HEX value.",40)
+		local glow=shapes:range("Glow",0,145,80,5,"%","ambientGlow")
 		local radius=fieldPanel:range("Radius",60,600,240,10," studs","ambientRadius")
 		local height=fieldPanel:range("Height",20,260,90,10," studs","ambientHeight")
 		local size=fieldPanel:range("Particle size",40,200,100,5,"%","ambientScale")
 		local speed=fieldPanel:range("Motion speed",10,250,100,5,"%","ambientSpeed")
 		local wind=fieldPanel:range("Wind",-12,12,2,1,"","ambientWind")
+		local trails=fieldPanel:check("Light trails",true,"ambientTrails")
 		local mode=fieldPanel:choice("Placement",{"Wide area","Fixed in world"},"Wide area","ambientMode")
 		local state=center(actions.body,"",8,actions:space(22),222)
 		local fx={}
 		function fx.isOpen() return expanded end
-		local toggleAll=actions:action("Pause particles",function() master:set(not master.value) end)
-		actions:note("Wide area fills nearby and distant space. Fixed keeps the field at the chosen point.",53)
-		actions:action("Reset particles",function() fx.reset() end)
+		local choices={}
+		local y0=actions:space(64)
+		local stripes={{1,2,4},{5,3,4},{6,3,4},{7,3,2}}
+		for i,preset in ipairs(presets) do
+			local index=i
+			local x=8+((i-1)%2)*114
+			local y=y0+math.floor((i-1)/2)*32
+			local b=button(actions.body,preset.name,x,y,108)
+			local strip=drawRect(actions.body,x,y+23,108,2,Color3.new(1,1,1))
+			local swatches=stripes[i]
+			new("UIGradient",{Parent=strip,Color=ColorSequence.new({
+				ColorSequenceKeypoint.new(0,Color3.fromHex(preset.colors[swatches[1]])),
+				ColorSequenceKeypoint.new(0.5,Color3.fromHex(preset.colors[swatches[2]])),
+				ColorSequenceKeypoint.new(1,Color3.fromHex(preset.colors[swatches[3]])),
+			})})
+			choices[i]=b
+			b.Activated:Connect(function() fx.preset(index) end)
+		end
+		local actionY=actions:space(30)
+		local toggleAll=button(actions.body,"",8,actionY,108)
+		local resetAll=button(actions.body,"Reset",122,actionY,108)
+		toggleAll.Activated:Connect(function() master:set(not master.value) end)
+		resetAll.Activated:Connect(function() fx.reset() end)
 		local back=actions:action("<  Back to settings",function() api.particlePage(false) end)
+		local function paintChoices()
+			for i,preset in ipairs(presets) do
+				local match=wind.value==preset.wind and speed.value==preset.speed
+				if match then
+					for j,g in ipairs(groups) do
+						local count=preset.counts[j]
+						if g.toggle.value~=(count>0) or (count>0 and
+							(g.amount.value~=count or g.toggle.color.value:upper()~=preset.colors[j])) then
+							match=false
+							break
+						end
+					end
+				end
+				choices[i].TextColor3=match and accent or ink
+			end
+		end
+		speed.changed=paintChoices
+		wind.changed=paintChoices
 		local function describe()
 			local n=0
 			for _,g in ipairs(groups) do
@@ -2718,7 +2775,8 @@ local function createPanels()
 			summary.Text,state.Text=status,status
 			summary.TextColor3=master.value and ink or dim
 			state.TextColor3,open.TextColor3,back.TextColor3=accent,accent,accent
-			toggleAll.Text=locale.text(master.value and "Pause particles" or "Resume particles")
+			toggleAll.Text=locale.text(master.value and "Pause" or "Resume")
+			paintChoices()
 		end
 		onPaint(describe)
 
@@ -2765,22 +2823,79 @@ local function createPanels()
 			part.Parent=root
 			return part
 		end
+		-- Mesh-free, depth-tested layers. Each halo follows a real part and has no screen overlay.
+		local function halo(p)
+			local board=new("BillboardGui",{Name="Aura",AlwaysOnTop=false,Adornee=p.body,
+				LightInfluence=0,Enabled=false,Size=UDim2.fromScale(1,1),Parent=p.body})
+			p.aura,p.rings=board,{}
+			for i=1,6 do
+				local f=1-(i-1)*0.155
+				local ring=new("Frame",{BackgroundTransparency=1,BorderSizePixel=0,
+					Position=UDim2.fromScale(0.5,0.5),AnchorPoint=Vector2.new(0.5,0.5),
+					Size=UDim2.fromScale(f,f),Parent=board})
+				new("UICorner",{CornerRadius=UDim.new(0.5,0),Parent=ring})
+				p.rings[i]=ring
+			end
+		end
+		local function intensity(p,alpha)
+			if not p.aura then return end
+			local step=math.clamp(math.floor(alpha*glow.value*0.14+0.5),0,20)
+			if p.step==step then return end
+			p.step=step
+			p.aura.Enabled=step>0
+			if step>0 then
+				for i,ring in ipairs(p.rings) do
+					ring.BackgroundTransparency=1-(step/20)*(0.019+0.0045*i*i)
+				end
+			end
+		end
+		local function ribbon(p,k)
+			p.a0=new("Attachment",{Parent=p.body})
+			p.a1=new("Attachment",{Parent=p.body})
+			local life=k=="rain" and 0.095 or (k=="fly" and 0.32 or 0.24)
+			p.trail=new("Trail",{Name="Afterglow",Enabled=false,Attachment0=p.a0,Attachment1=p.a1,
+				LightEmission=0.82,LightInfluence=0,FaceCamera=true,Lifetime=life,MinLength=0.018,
+				MaxLength=2.8,WidthScale=NumberSequence.new(1,0),
+				Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,0.24),
+					NumberSequenceKeypoint.new(0.38,0.61),NumberSequenceKeypoint.new(1,1)}),
+				Parent=p.body})
+		end
 		local function paint(g,p)
-			if p.body then p.body.Color=g.color return end
-			for i,part in ipairs(p.links) do part.Color=i>5 and g.light or g.color end
+			if p.body then
+				p.body.Color=(g.kind=="cube" or g.kind=="ball") and g.color or g.light
+				if p.core then p.core.Color=g.light end
+				if p.fins then for _,fin in ipairs(p.fins) do fin.Color=g.color end end
+				if p.trail then p.trail.Color=ColorSequence.new(g.light,g.color) end
+				if p.rings then
+					for i,ring in ipairs(p.rings) do ring.BackgroundColor3=g.color:Lerp(g.light,i*0.07) end
+				end
+			else
+				for i,part in ipairs(p.links) do part.Color=i>5 and g.color or g.light end
+			end
 		end
 		local function recolor(g)
 			g.color=Color3.fromHex(g.toggle.color.value)
-			g.light=g.color:Lerp(white,0.28)
+			g.light=g.color:Lerp(white,g.kind=="arc" and 0.58 or 0.32)
 			for _,p in ipairs(g.pool) do paint(g,p) end
 		end
 		local function make(g)
 			local p={slot=#g.pool+1,visible=false}
-			if g.kind=="arc" then
+			local k=g.kind
+			if k=="arc" then
 				p.links,p.offset,p.frames={},{},{}
-				for i=1,7 do p.links[i]=makePart(g.root,g.kind) end
+				for i=1,7 do p.links[i]=makePart(g.root,k) end
 			else
-				p.body=makePart(g.root,g.kind)
+				p.body=makePart(g.root,k)
+				if k=="cube" or k=="ball" then
+					p.core=makePart(p.body,k)
+					p.body.Material=Enum.Material.SmoothPlastic
+					p.body.Reflectance=0.09
+					p.core.Material=Enum.Material.Neon
+				elseif k=="snow" then
+					p.fins={makePart(p.body,k),makePart(p.body,k)}
+				end
+				if k=="fly" or k=="ember" or k=="rain" then ribbon(p,k) end
+				if k=="fly" or (k=="ball" and p.slot%2==0) or (k=="ember" and p.slot%3==0) then halo(p) end
 			end
 			paint(g,p)
 			table.insert(g.pool,p)
@@ -2789,8 +2904,19 @@ local function createPanels()
 		local function hide(p)
 			if not p.visible then return end
 			p.visible=false
-			if p.body then p.body.Transparency=1
-			else for _,part in ipairs(p.links) do part.Transparency=1 end end
+			if p.body then
+				p.body.Transparency=1
+				if p.core then p.core.Transparency=1 end
+				if p.fins then for _,fin in ipairs(p.fins) do fin.Transparency=1 end end
+				if p.trail then
+					p.trail.Enabled=false
+					p.trail:Clear()
+					p.last=nil
+				end
+				intensity(p,0)
+			else
+				for _,part in ipairs(p.links) do part.Transparency=1 end
+			end
 		end
 		local function release(g)
 			if g.root then g.root:Destroy() end
@@ -2818,19 +2944,35 @@ local function createPanels()
 			end
 			local dims
 			if kind=="rain" then
-				dims=Vector3.new(0.024,0.88,0.024)*unit
+				dims=Vector3.new(0.023,0.44,0.023)*unit
 			elseif kind=="ember" then
 				dims=Vector3.new(0.052,0.19,0.052)*unit
 			elseif kind=="snow" then
-				dims=Vector3.new(0.14,0.041,0.14)*unit
+				dims=Vector3.new(0.2,0.024,0.027)*unit
 			else
 				local diameter=kind=="cube" and 0.30 or (kind=="fly" and 0.12 or 0.17)
 				dims=Vector3.new(1,1,1)*(diameter*unit)
 			end
 			p.body.Size=dims
 			p.span=dims.Magnitude
+			if p.core then
+				p.core.Size=dims*(kind=="cube" and 0.53 or 0.69)
+			end
+			if p.fins then for _,fin in ipairs(p.fins) do fin.Size=dims end end
+			if p.aura then
+				local width=unit*(kind=="fly" and 1.24 or 0.92)
+				p.aura.Size=UDim2.fromScale(width,width)
+				p.span=math.max(p.span,width*0.70)
+			end
+			if p.trail then
+				local half=unit*(kind=="rain" and 0.012 or 0.029)
+				p.a0.Position=Vector3.new(-half,0,0)
+				p.a1.Position=Vector3.new(half,0,0)
+				p.trail.MaxLength=math.clamp(1.45*unit,0.65,4.2)
+			end
 		end
 		local function scatter(g,p,warm)
+			hide(p)
 			local kind=g.kind
 			local r,h=radius.value,height.value
 			local zone=(p.slot-1)%5
@@ -2871,15 +3013,17 @@ local function createPanels()
 		local function fork(p)
 			local a,b=p.axis,p.side
 			local offsets=p.offset
-			local axis=(up+a*rand(-0.9,0.9)+b*rand(-0.48,0.48)).Unit
+			local phase=p.phase
+			local t=p.age
+			local axis=(up+a*(0.78*math.sin(phase))+b*(0.32*math.cos(phase+t))).Unit
 			for i=0,5 do
 				local k=0
-				if i>0 and i<5 then k=(i%2==0 and 1 or -1)*rand(0.04,0.15) end
-				offsets[i+1]=(axis*(i/5-0.5)+b*k+a*rand(-0.05,0.05))*p.length
+				if i>0 and i<5 then k=(i%2==0 and 1 or -1)*(0.10+0.047*math.sin(t*21+i*4.25+phase)) end
+				offsets[i+1]=(axis*(i/5-0.5)+b*k+a*(0.04*math.sin(t*13+i*3.1+phase)))*p.length
 			end
-			local branch=b*(rand(0,1)<0.5 and -1 or 1)
+			local branch=b*(math.sin(phase)<0 and -1 or 1)
 			offsets[7]=offsets[3]+(branch*0.18+up*0.04)*p.length
-			offsets[8]=offsets[7]+(branch*0.11+up*rand(0.1,0.23))*p.length
+			offsets[8]=offsets[7]+(branch*0.11+up*(0.19+0.05*math.cos(phase+t*10)))*p.length
 			for i,part in ipairs(p.links) do
 				local u=offsets[i==6 and 3 or i]
 				local v=offsets[i+1]
@@ -2890,7 +3034,7 @@ local function createPanels()
 				p.frames[i]=CFrame.lookAt((u+v)*0.5,v,ref)
 				part.Size=Vector3.new(w,w,d+w*0.55)
 			end
-			p.nextFork=p.age+rand(0.09,0.15)
+			p.nextFork=p.age+1/34
 			return true
 		end
 		local function move(g,p,eye,look,dt,depthScale)
@@ -2898,7 +3042,7 @@ local function createPanels()
 			elseif p.age+dt>=p.life then scatter(g,p,false)
 			else p.age+=dt end
 			local t=p.age
-			local wave=t*1.25+p.phase
+			local wave=t*(1.08+0.52*p.flow)+p.phase
 			local k=g.kind
 			local offset=t-p.life*0.5
 			local breeze=wind.value*p.flow
@@ -2907,9 +3051,11 @@ local function createPanels()
 			local dz=0
 			if k~="rain" then
 				local sway=k=="fly" and 2.8 or (k=="snow" and 1.65 or 0.6)
-				dx+=math.sin(wave)*sway
+				local eddy=math.noise(p.origin.X*0.035,t*0.34,p.phase)*sway
+				dx+=math.sin(wave)*sway+eddy
 				dy+=math.sin(wave*1.54)*sway*0.52
-				dz=math.cos(wave*0.91)*sway
+				dz=math.cos(wave*0.91)*sway-0.8*eddy
+				if k=="fly" then dy+=math.sin(0.61*wave)*1.23 end
 			end
 			local pos=p.origin+Vector3.new(dx,dy,dz)
 			local delta=pos-eye
@@ -2924,32 +3070,68 @@ local function createPanels()
 			end
 			local fade=math.clamp(math.min(t,p.life-t)/(p.links and 0.24 or math.min(1.1,p.life*0.2)),0,1)
 			fade*=math.clamp(math.min((d-near)/7,(depth-depthLimit)/5,(far-d)/20),0,1)
+			fade=fade*fade*(3-2*fade)
 			if fade<0.015 then hide(p) return end
 			if p.links then
 				if t>=p.nextFork and not fork(p) then hide(p) return end
-				local tr=1-fade*(0.78+0.12*math.sin(12*wave))
+				local pulse=math.sin(t*7+p.phase)^6
 				for i,link in ipairs(p.links) do
+					local traveling=0.5+0.5*math.sin(13*t-i*0.87+p.phase)
+					local weight=i>5 and 0.66 or 1
 					link.CFrame=p.frames[i]+pos
-					link.Transparency=tr
+					link.Transparency=1-fade*weight*(0.49+0.27*traveling+0.22*pulse)
 				end
 			else
 				local body=p.body
+				local spin=t*p.spin+p.phase
 				local alpha=0.76
-				if k=="ball" or k=="fly" then
+				if k=="ball" then
+					local breath=0.5+0.5*math.sin(wave*1.65)
 					body.Position=pos
-					alpha=k=="fly" and 0.60+0.36*math.sin(wave*2.35) or 0.70+0.15*math.sin(wave)
-				elseif k=="ember" or k=="rain" then
-					body.CFrame=CFrame.new(pos)*CFrame.Angles(0,0,-math.atan(breeze/p.lift))
-					alpha=k=="rain" and 0.48 or 0.84
+					p.core.Position=pos
+					p.core.Transparency=1-fade*(0.65+0.25*breath)
+					alpha=0.29
+					intensity(p,fade*(0.64+0.28*breath))
+				elseif k=="cube" then
+					local base=CFrame.new(pos)
+					body.CFrame=base*CFrame.Angles(spin*0.68,spin,spin*0.41)
+					p.core.CFrame=base*CFrame.Angles(-spin*0.63,spin*0.42,-spin)
+					p.core.Transparency=1-fade*(0.76+0.13*math.cos(wave))
+					alpha=0.40
+				elseif k=="fly" then
+					body.Position=pos
+					alpha=0.32+0.66*(0.5+0.5*math.cos(wave*2.35))^2
+					intensity(p,fade*alpha*1.32)
+				elseif k=="snow" then
+					local turn=CFrame.new(pos)*CFrame.Angles(spin*0.46,spin,spin*0.78)
+					body.CFrame=turn
+					alpha=0.73+0.15*math.cos(wave*1.5)
+					for i,fin in ipairs(p.fins) do
+						fin.CFrame=turn*CFrame.Angles(0,i*math.pi/3,0)
+						fin.Transparency=1-fade*alpha
+					end
 				else
-					local spin=t*p.spin+p.phase
-					body.CFrame=CFrame.new(pos)*CFrame.Angles(spin*0.72,spin,spin*0.41)
+					body.CFrame=CFrame.new(pos)*CFrame.Angles(0,0,-math.atan(breeze/p.lift))
+					alpha=k=="rain" and 0.46 or (0.84+0.11*math.sin(wave*5))
+					intensity(p,fade*alpha)
 				end
 				body.Transparency=1-alpha*fade
+				if p.trail then
+					local gap=p.last and (p.last-pos).Magnitude>p.trail.MaxLength
+					local show=trails.value and fade>0.38 and not gap and depth>12
+					if not show and p.trail.Enabled then
+						p.trail.Enabled=false
+						p.trail:Clear()
+					elseif show and not p.trail.Enabled then
+						p.trail:Clear()
+						p.trail.Enabled=true
+					end
+					p.last=pos
+				end
 			end
 			p.visible=true
 		end
-		local settings={master,radius,height,size,speed,wind,mode}
+		local settings={master,radius,height,size,speed,wind,mode,glow,trails}
 		for _,g in ipairs(groups) do
 			table.insert(settings,g.toggle)
 			table.insert(settings,g.toggle.color)
@@ -2988,7 +3170,10 @@ local function createPanels()
 			local layerGroup=g
 			g.toggle.changed=targets
 			g.amount.changed=targets
-			g.toggle.color.changed=function() recolor(layerGroup) end
+			g.toggle.color.changed=function()
+				recolor(layerGroup)
+				paintChoices()
+			end
 		end
 		function fx.destroy()
 			for _,g in ipairs(groups) do release(g) end
@@ -3007,6 +3192,27 @@ local function createPanels()
 			end
 			fx.sync()
 		end
+		function fx.preset(index)
+			local preset=presets[index]
+			if not preset then return end
+			local origin=fixedPoint
+			master.value=true
+			wind.value,speed.value=preset.wind,preset.speed
+			for i,g in ipairs(groups) do
+				local count=preset.counts[i]
+				g.toggle.value=count>0
+				g.toggle.color.value=preset.colors[i]
+				-- Keep the previous count for layers muted by the preset.
+				if count>0 then
+					g.amount.value=count
+				elseif g.amount.value==0 then
+					g.amount.value=g.amount.initial
+				end
+			end
+			for _,item in ipairs(settings) do item.paint() end
+			fx.sync()
+			fixedPoint=origin
+		end
 		function fx.step(dt)
 			if not running then return end
 			local camera=world.CurrentCamera
@@ -3023,7 +3229,7 @@ local function createPanels()
 			local depthScale=5/math.tan(math.rad(viewAngle*0.5))
 			pending+=math.clamp(dt,0,0.1)
 			-- Never leave last frame's geometry in front of a moving camera.
-			if pending<1/60 and lastEye and (eye-lastEye).Magnitude<0.25 and previousAngle==viewAngle then return end
+			if pending<1/65 and lastEye and (eye-lastEye).Magnitude<0.25 and previousAngle==viewAngle then return end
 			previousAngle=viewAngle
 			local delta=math.min(pending,0.1)*speed.value*0.01
 			pending=0
@@ -3040,7 +3246,7 @@ local function createPanels()
 						g.root.Name="Ambient_"..g.kind
 						g.root.Parent=world
 					end
-					local cost=g.kind=="arc" and 7 or 1
+					local cost=g.kind=="arc" and 7 or (g.kind=="snow" and 3 or (g.kind=="cube" or g.kind=="ball") and 2 or 1)
 					while #g.pool<g.target and additions>=cost do
 						make(g)
 						additions-=cost
@@ -3414,8 +3620,58 @@ local function createPanels()
 	end
 	listen(lighting.ChildAdded, sceneMistChanged)
 	listen(lighting.ChildRemoved, sceneMistChanged)
-	local madeSky
-	local function updateWorld()
+    do
+        -- Tint, contrast, saturation, stars. Keep the scene's exposure and time intact.
+        local profiles = {
+            ["Blue Sky"]    = {"F4FAFF", .045, .08, 0},
+            ["Vaporwave"]   = {"FFF1FC", .055, .025, 480},
+            ["Redshift"]    = {"FFEDE4", .065, -.045, 760},
+            ["Blaze"]       = {"FFF3DC", .04, -.03, 0},
+            ["Among Us"]    = {"EDF4FF", .035, .02, 360},
+            ["Dark Night"]  = {"DEE8FF", .025, -.08, 2450},
+            ["Bright Pink"] = {"FFF5FB", .035, -.095, 0},
+            ["Purple Sky"]  = {"F5EEFF", .055, .035, 920},
+            ["Galaxy"]      = {"EAEFFF", .065, .04, 1350},
+            ["Pinky Sky"]   = {"FFF0EC", .03, -.055, 120},
+        }
+        local applySky = overrides()
+        local owned, grade, tween, active, target
+        function api.syncSky(enabled, name)
+            local preset = enabled and profiles[name]
+            if not preset or not skyboxes[name] then
+                applySky({})
+                if tween then tween:Cancel() end
+                if grade then grade:Destroy() end
+                if owned then owned:Destroy() end
+                owned, grade, tween, active, target = nil,nil,nil,nil,nil
+                return
+            end
+            if active == name and target.Parent == lighting and grade.Parent == lighting then return end
+            target = lighting:FindFirstChildOfClass("Sky")
+            if not target then
+                owned = new("Sky", {})
+                target = owned
+            end
+            local props = {StarCount=preset[4], CelestialBodiesShown=preset[4] > 0,
+                SunAngularSize=0, MoonAngularSize=0}
+            for i,side in ipairs({"Bk","Dn","Ft","Lf","Rt","Up"}) do
+                props["Skybox"..side]="rbxassetid://"..skyboxes[name][i]
+            end
+            applySky({[target]=props})
+            if target == owned then target.Parent = lighting end
+            if tween then tween:Cancel() end
+            if not grade or grade.Parent ~= lighting then
+                grade = new("ColorCorrectionEffect",{Name="SkyTone",Parent=lighting})
+            end
+            tween = game:GetService("TweenService"):Create(grade,
+                TweenInfo.new(.42,Enum.EasingStyle.Sine,Enum.EasingDirection.Out),
+                {TintColor=Color3.fromHex(preset[1]),Contrast=preset[2],Saturation=preset[3]})
+            tween:Play()
+            active = name
+        end
+    end
+    local function updateWorld()
+        if not unloaded then api.syncSky(skyOn.value,skyName.value) end
 		if not studio or unloaded then return end
 		local settings={}
 		local data={[lighting]=settings}
@@ -3432,23 +3688,7 @@ local function createPanels()
 				end
 			end
 		end
-		if skyOn.value then
-			local target=lighting:FindFirstChildOfClass("Sky")
-			if not target then
-				madeSky=new("Sky",{Parent=lighting})
-				target=madeSky
-			end
-			local textures={}
-			for i,side in ipairs({"Bk","Dn","Ft","Lf","Rt","Up"}) do
-				textures["Skybox"..side]="rbxassetid://"..skyboxes[skyName.value][i]
-			end
-			data[target]=textures
-		end
-		applyWorld(data)
-		if not skyOn.value and madeSky then
-			madeSky:Destroy()
-			madeSky=nil
-		end
+        applyWorld(data)
 	end
 	local actions = game:GetService("ContextActionService")
 	local actionName = "StudioCamera_"..hs:GenerateGUID(false)
@@ -3760,7 +4000,7 @@ local function createPanels()
 		releaseCamera()
 		applyCamera({})
 		applyWorld({})
-		if madeSky then madeSky:Destroy() end
+        api.syncSky(false)
 		overlay:Destroy()
 	end
 	api.menuChanged()
@@ -4357,11 +4597,7 @@ end
     local local_char = local_player.Character or local_player.CharacterAdded:Wait()
     Cheat.Globals.ClientCharacter = local_char
     local get_mouse = local_player:GetMouse()
-    local sky = lighting:FindFirstChildOfClass("Sky") or cloneref(Instance.new("Sky", lighting))
-    local originalSkybox = {
-        SkyboxBk = sky.SkyboxBk, SkyboxDn = sky.SkyboxDn, SkyboxFt = sky.SkyboxFt,
-        SkyboxLf = sky.SkyboxLf, SkyboxRt = sky.SkyboxRt, SkyboxUp = sky.SkyboxUp,
-    }
+
     local color_correct = lighting:FindFirstChildOfClass("ColorCorrectionEffect")
             or cloneref(Instance.new("ColorCorrectionEffect", lighting))
     local fov_circle, sounds, tracs, snap_lines, skys = {}, {}, {}, {},  {};
@@ -4814,7 +5050,7 @@ do
     local _reloadBg = Instance.new("Frame")
     _reloadBg.Size = UDim2.new(1, 0, 0, 6)
     _reloadBg.Position = UDim2.new(0, 0, 0.5, -3)
-    _reloadBg.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+    _reloadBg.BackgroundColor3 = Color3.fromRGB(18,24,37)
     _reloadBg.BorderSizePixel = 0
     _reloadBg.Parent = _reloadHolder
     local _bgCorner = Instance.new("UICorner"); _bgCorner.CornerRadius = UDim.new(1,0); _bgCorner.Parent = _reloadBg
@@ -5666,7 +5902,7 @@ local function createPlayerTag(player, opts)
     tag.box = frame(body, "Box", zero, full, 2)
     local shade = instanceNew("UIGradient")
     shade.Rotation = 90
-    shade.Transparency = NumberSequence.new(0.7, 0.02)
+    shade.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0,.64), NumberSequenceKeypoint.new(.55,.32), NumberSequenceKeypoint.new(1,.08)})
     shade.Parent = tag.box
     tag.edge = instanceNew("UIStroke")
     tag.edge.Thickness = 1
@@ -5684,8 +5920,8 @@ local function createPlayerTag(player, opts)
     tag.bar = frame(tag.track, "Fill", UDim2.fromScale(0, 1), full, 4)
     tag.bar.AnchorPoint = vector2New(0, 1)
     local gloss = instanceNew("UIGradient")
-    gloss.Rotation = 90
-    gloss.Color = ColorSequence.new(color3New(1,1,1), color3New(0.68,0.72,0.78))
+    gloss.Rotation = 0
+    gloss.Color = ColorSequence.new({ColorSequenceKeypoint.new(0,color3New(.76,.83,.94)), ColorSequenceKeypoint.new(.36,color3New(1,1,1)), ColorSequenceKeypoint.new(1,color3New(.66,.76,.88))})
     gloss.Parent = tag.bar
     board.Parent = localPlayer:FindFirstChildOfClass("PlayerGui")
     return tag
@@ -6205,15 +6441,19 @@ do
     World:Toggle({ Name = 'Fullbright', Flag = 'Enable Fullbright', Default = false, Callback = function(s) flags['Enable Fullbright'] = s; lighting.GlobalShadows = not s end })
     World:Toggle({ Name = 'Ambient', Flag = 'Enable Ambient', Default = false, Callback = function(s) flags['Enable Ambient'] = s end }):Colorpicker({ Flag = 'Ambient Accent', Default = tint.ambient, Callback = function(s) flags['Ambient Accent'] = {Color=s,Transparency=0} end })
     World:Toggle({ Name = 'Outdoor Ambient', Flag = 'Enable Outdoor Ambient', Default = false, Callback = function(s) flags['Enable Outdoor Ambient'] = s end }):Colorpicker({ Flag = 'Outdoor Ambient Accent', Default = tint.outdoor, Callback = function(s) flags['Outdoor Ambient Accent'] = {Color=s,Transparency=0} end })
+    local function refreshSky()
+        if extras and extras.syncSky then
+            extras.syncSky(flags['Skybox Enabled'], flags['Skyboxes'] or "Purple Sky")
+        end
+    end
     World:Toggle({ Name = 'Skybox', Flag = 'Skybox Enabled', Default = false, Callback = function(s)
         flags['Skybox Enabled'] = s
-        if not s then
-            sky.SkyboxBk = originalSkybox.SkyboxBk; sky.SkyboxDn = originalSkybox.SkyboxDn
-            sky.SkyboxFt = originalSkybox.SkyboxFt; sky.SkyboxLf = originalSkybox.SkyboxLf
-            sky.SkyboxRt = originalSkybox.SkyboxRt; sky.SkyboxUp = originalSkybox.SkyboxUp
-        end
+        refreshSky()
     end })
-    World:Dropdown({ Name = 'Skybox', Flag = 'Skyboxes', Items = skys, Default = skys[8], Callback = function(s) flags['Skyboxes'] = s; if flags['Skybox Enabled'] and skyboxes[s] then sky.SkyboxBk='rbxassetid://'..skyboxes[s][1]; sky.SkyboxDn='rbxassetid://'..skyboxes[s][2]; sky.SkyboxFt='rbxassetid://'..skyboxes[s][3]; sky.SkyboxLf='rbxassetid://'..skyboxes[s][4]; sky.SkyboxRt='rbxassetid://'..skyboxes[s][5]; sky.SkyboxUp='rbxassetid://'..skyboxes[s][6] end end })
+    World:Dropdown({ Name = 'Skybox', Flag = 'Skyboxes', Items = skys, Default = "Purple Sky", Callback = function(s)
+        flags['Skyboxes'] = s
+        refreshSky()
+    end })
 
     local Items = WorldESPSub:Section({ Name = 'World ESP', Side = 2 })
     Items:Toggle({ Name = 'World ESP', Flag = 'word', Default = false, Callback = function(s) flags['word'] = s end })
@@ -6959,14 +7199,17 @@ do
     local watched, candidates, painted = {}, {}, {}
     local dirty, active, elapsed = true, false, 0
     local interval = 0.1
-    local previousHands, previousGun
+    local previousHands, previousGun, previousView
     local defaults = {arm = "SmoothPlastic", gun = "Metal"}
-    local function namedRole(name)
-        local key = name:lower():gsub("[^a-z]", "")
-        if key == "gun" or key == "weapon" or key == "weapons" then return "gun" end
-        key = key:gsub("^vm",""):gsub("^viewmodel",""):gsub("^fp","")
+    local weaponNames = {
+        gun = true, weapon = true, weapons = true, firearm = true,
+        rifle = true, shotgun = true, pistol = true, revolver = true, smg = true,
+    }
+    local function namedRole(key)
+        key = key:gsub("^viewmodel",""):gsub("^firstperson",""):gsub("^vm",""):gsub("^fp","")
         key = key:gsub("^left",""):gsub("^right",""):gsub("left$",""):gsub("right$","")
         key = key:gsub("mesh$",""):gsub("part$",""):gsub("model$",""):gsub("rig$","")
+        if weaponNames[key] then return "gun" end
         if #key > 1 and key ~= "lowerarm" then
             local short = key:match("^[lr](.+)$") or key:match("^(.+)[lr]$")
             if short then key = short end
@@ -6979,21 +7222,42 @@ do
         return nil
     end
 
+    local function opticalLayer(key)
+        return key:find("lens",1,true) or key:find("reticle",1,true)
+            or key:find("crosshair",1,true) or key:find("glass",1,true)
+            or key == "sightdot" or key == "screen"
+    end
+    local excluded = {
+        effects = true, vfx = true, fx = true, muzzleflash = true, flash = true,
+        smoke = true, particles = true, light = true, camera = true, camerapart = true,
+        root = true, rootpart = true, humanoidrootpart = true, aimpart = true,
+        head = true, torso = true, bodyrig = true, clothing = true,
+    }
     local function partRole(part, root, character)
-        local item = part
-        local role
+        local item, role = part, nil
+        local inView, protected, accessory = false, false, false
         while item do
-            if item:IsA("Accessory") then return nil end
+            if item == root and item:IsA("Camera") then break end
             if item:IsA("Tool") then
                 if character then return nil end
-                return role or "gun"
+                role = role or "gun"
+                break
             end
-            role = role or namedRole(item.Name)
+            local key = item.Name:lower():gsub("[^a-z]","")
+            if not inView and (opticalLayer(key) or excluded[key]) then protected = true end
+            if item == trackedViewModel or key == "viewmodel" or key == "firstpersonmodel" then
+                inView = true
+            end
+            if item:IsA("Accessory") then accessory = true end
+            role = role or namedRole(key)
             if item == root then break end
             item = item.Parent
         end
-        if character and role ~= "arm" then return nil end
-        return role
+        if role == "arm" and not accessory then return "arm" end
+        if character or protected then return nil end
+        -- A generic Camera child is not a weapon. Limit the fallback to the local viewmodel.
+        if role == "gun" or (inView and not accessory) then return "gun" end
+        return nil
     end
 
     -- Remember only properties actually changed. Respect a later external change
@@ -7017,10 +7281,23 @@ do
         record.applied, record.wanted = object[key], value
     end
 
+    local finishes = {}
+    local function returnSurface(part,info)
+        if not info or not info.held then return end
+        info.held = false
+        local surface = info.surface
+        if surface and not surface.Parent and not part:FindFirstChildOfClass("SurfaceAppearance") then
+            -- Do not overwrite a newer skin or reinsert a destroyed surface.
+            pcall(function() surface.Parent = part end)
+        end
+    end
+
     local function restore(part)
         local data = painted[part]
         if not data then return end
         painted[part] = nil
+        local info = finishes[part]
+        finishes[part] = nil
         for object, props in pairs(data) do
             if props.Material and object.Material == props.Material.applied then
                 object.Material = props.Material.before
@@ -7033,6 +7310,7 @@ do
                 end)
             end
         end
+        returnSurface(part,info)
     end
 
     -- Release optional properties as soon as the next finish stops using them.
@@ -7054,7 +7332,85 @@ do
         setVisual(data, part, key, value)
     end
 
-    local function applyPart(part, color, finish, refresh)
+    -- Only the local weapon gets a solid finish. Preserve lenses and cutout alpha.
+    local function originalValue(part, key)
+        local data = painted[part]
+        local record = data and data[part] and data[part][key]
+        local current = part[key]
+        if record and current == record.applied then return record.before end
+        return current
+    end
+
+    local function paintWeaponSurface(part, data, color, rebuild)
+        local info = finishes[part]
+        if not info then
+            info = {}
+            finishes[part] = info
+            rebuild = true
+        end
+        local solid = originalValue(part, "Transparency") <= 0.01 and part.LocalTransparencyModifier <= 0.01
+        if rebuild then
+            info.layers = {}
+            local surface = part:FindFirstChildOfClass("SurfaceAppearance")
+            if surface and surface ~= info.surface then
+                -- A replacement skin supersedes an earlier detached layer.
+                info.surface = surface
+                info.held = false
+            elseif not surface and not info.held then
+                info.surface = nil
+            end
+            local name = part.Name:lower()
+            local sight = name:find("sight",1,true) or name:find("scope",1,true) or name:find("optic",1,true)
+            for _, child in ipairs(part:GetChildren()) do
+                if child:IsA("SpecialMesh") then
+                    table.insert(info.layers,child)
+                elseif (child:IsA("Decal") or child:IsA("Texture")) and not sight
+                    and not opticalLayer(child.Name:lower():gsub("[^a-z]","")) then
+                    table.insert(info.layers,child)
+                end
+            end
+        end
+
+        local surface = info.surface
+        if surface and info.held and surface.Parent ~= nil then
+            info.held = false
+            if surface.Parent ~= part then
+                info.surface = nil
+                surface = nil
+            end
+        end
+        if surface then
+            local mode = surface.AlphaMode.Name
+            if solid and (mode == "Opaque" or mode == "Overlay") then
+                if surface.Parent == part then
+                    finishProperty(data,surface,"Color",nil)
+                    info.held = pcall(function() surface.Parent = nil end)
+                end
+            else
+                solid = false
+                if info.held then returnSurface(part,info) end
+            end
+            if surface.Parent == part then
+                solid = false
+                setVisual(data,surface,"Color",color)
+            end
+        end
+        if part:IsA("MeshPart") then
+            finishProperty(data,part,"TextureID",solid and "" or nil)
+        end
+        for _, layer in ipairs(info.layers) do
+            if layer.Parent == part then
+                if layer:IsA("SpecialMesh") then
+                    finishProperty(data,layer,"TextureId",solid and "" or nil)
+                    finishProperty(data,layer,"VertexColor",solid and Vector3.new(1,1,1) or nil)
+                else
+                    finishProperty(data,layer,"Transparency",solid and 1 or nil)
+                end
+            end
+        end
+    end
+
+    local function applyPart(part, color, finish, refresh, weapon)
         local data = painted[part]
         if not data then
             data = {}
@@ -7068,7 +7424,7 @@ do
         if part:IsA("PartOperation") then setVisual(data, part, "UsePartColor", true) end
         setVisual(data, part, "Color", color)
         setVisual(data, part, "CastShadow", false)
-        -- Preserve alpha masks, textures and surface layers on the original mesh.
+        if weapon then paintWeaponSurface(part,data,color,refresh) end
     end
 
     local function changed(item)
@@ -7101,6 +7457,7 @@ do
         for part in pairs(painted) do restore(part) end
         table.clear(candidates)
         active = false
+        previousView = nil
     end
     local function readout(hands, guns, force)
         if not handReadout or (not force and hands == previousHands and guns == previousGun) then return end
@@ -7126,6 +7483,10 @@ do
         active = true
         local camera = workspace.CurrentCamera
         local model = trackedViewModel
+        if previousView ~= model then
+            previousView = model
+            dirty = true
+        end
         if model and (not model.Parent or not model:IsDescendantOf(workspace)
             or (camera and model:IsDescendantOf(camera))) then model = nil end
         local character = local_player.Character
@@ -7149,7 +7510,7 @@ do
         end
         for part in pairs(painted) do
             local role = candidates[part]
-            if not role or not part.Parent or (role == "arm" and not arms)
+            if not role or not part.Parent or (role == "arm" and (not arms or finishes[part]))
                 or (role == "gun" and not gun) then restore(part) end
         end
         local now = os.clock()
@@ -7165,8 +7526,12 @@ do
                 applyPart(part, armColor, armFinish, rebuild)
                 hands += 1
             elseif role == "gun" and gun then
-                applyPart(part, gunColor, gunFinish, rebuild)
-                guns += 1
+                if originalValue(part,"Material") == Enum.Material.Glass then
+                    restore(part)
+                else
+                    applyPart(part, gunColor, gunFinish, rebuild, true)
+                    guns += 1
+                end
             end
         end
         if (hands > 0 and armFinish.animated) or (guns > 0 and gunFinish.animated) then
@@ -7214,11 +7579,11 @@ local function CreateArmorGUI()
     ArmorInfoGUI.DisplayOrder = 999
 
     local Theme = Library and Library.Theme or {
-        Background = Color3.fromRGB(14, 17, 15),
-        Border = Color3.fromRGB(12, 12, 12),
-        Outline = Color3.fromRGB(42, 49, 45),
+        Background = Color3.fromRGB(16,22,34),
+        Border = Color3.fromRGB(9,13,22),
+        Outline = Color3.fromRGB(56,73,99),
         Accent = palette.Lime,
-        Text = Color3.fromRGB(235, 235, 235),
+        Text = Color3.fromRGB(236,243,255),
         ["Text Stroke"] = Color3.fromRGB(0, 0, 0),
     }
 
