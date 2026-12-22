@@ -1,12 +1,3 @@
--- Compact HUD + Skeet-style visual palette. Requires the supplied engine's runtime.
--- Player Chams uses the existing torso visibility test, one color pair per character.
--- Base: skeet GUI.txt, SHA-256 E5B6A257E7B8FC878AAB082F2B23AE75F4BB371D822ADECF83426CD4D398CD8D
--- Panel reference: dopamine crack by @nullwavve.lua, SHA-256 91A73428E6C8F64F994F1E504F9E5A574102F8EA58CFBFAC0C7F15344570C848
--- Local visual implementation. Design references (MIT), neither library is loaded.
--- GradientKit / biotoxin495, Effects.shine: https://github.com/biotoxin495/GradientKit/blob/main/init.luau
--- Fluent / dawid-scripts, notification motion: https://github.com/dawid-scripts/Fluent/blob/master/src/Components/Notification.lua
--- * Service & Cache Variables
-
 local uis = game:GetService("UserInputService")
 local hs = game:GetService("HttpService")
 local cg = game:GetService("CoreGui")
