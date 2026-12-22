@@ -485,43 +485,51 @@ local utility = {
 do
 	local newInstance = Instance.new
 
-	utility.setDraggable = function(object)
-		local dragging = false
-
-		object.InputBegan:Connect(function(input, gpe)
-			if gpe then return end
-			local inputType = input.UserInputType
-			if inputType == Enum.UserInputType.MouseButton1 and not utility.is_dragging_blocked then
-				local mouse_location = uis:GetMouseLocation()
-				if sliderHitbox and sliderHitbox.Parent then
-					for _, gui in ipairs(game.Players.LocalPlayer.PlayerGui:GetGuiObjectsAtPosition(mouse_location.X, mouse_location.Y)) do
-						if (protectedPanel and (gui == protectedPanel or gui:IsDescendantOf(protectedPanel))) or (blurPanel and (gui == blurPanel or gui:IsDescendantOf(blurPanel))) then return end
-						if gui == sliderHitbox or gui:IsA("GuiButton") or gui:IsA("TextBox") or gui:IsA("ScrollingFrame") then return end
-					end
-				end
-				local startPosX = mouse_location.X
-				local startPosY = mouse_location.Y
-				local objPosX = object.Position.X.Offset
-				local objPosY = object.Position.Y.Offset
-				dragging = true
-				task.spawn(function()
-					while canDrag() and dragging and not utility.is_dragging_blocked do
-						mouse_location = uis:GetMouseLocation()
-						object.Position = UDim2.new(0, objPosX - (startPosX - mouse_location.X), 0, objPosY - (startPosY - mouse_location.Y))
-						task.wait()
-					end
-				end)
-			end
-		end)
-
-		object.InputEnded:Connect(function(input, gpe)
-			if gpe then return end
-			local inputType = input.UserInputType
-			if inputType == Enum.UserInputType.MouseButton1 then
-				dragging = false
-			end
-		end)
-	end
+	utility.setDraggable = function(win)
+        local frame = win.frame
+        local types = Enum.UserInputType
+        local held, start, origin
+        local connections = {}
+        local function listen(signal, fn)
+            table.insert(connections,signal:Connect(fn))
+        end
+        local function stop()
+            held = nil
+            start, origin = nil, nil
+        end
+        listen(uis.InputBegan,function(input)
+            if held then return end
+            utility.menuMoved = false
+            local p, corner, size = input.Position, frame.AbsolutePosition, frame.AbsoluteSize
+            if p.X < corner.X or p.Y < corner.Y or p.X >= corner.X + size.X or p.Y >= corner.Y + size.Y then return end
+            if held or unloaded or not menuOpen or utility.is_dragging_blocked then return end
+            if input.UserInputType ~= types.MouseButton1 and input.UserInputType ~= types.Touch then return end
+            held, start, origin = input, input.Position, frame.Position
+            
+        end)
+        listen(uis.InputChanged,function(input)
+            if not held then return end
+            if unloaded or not menuOpen or utility.is_dragging_blocked then stop() return end
+            if held.UserInputType == types.Touch then
+                if input ~= held then return end
+            elseif input.UserInputType ~= types.MouseMovement then return end
+            if input.UserInputState == Enum.UserInputState.Cancel then stop() return end
+            local dx, dy = input.Position.X-start.X, input.Position.Y-start.Y
+            if not utility.menuMoved and dx*dx + dy*dy < 36 then return end
+            utility.menuMoved = true
+            win:Place(math.round(origin.X.Offset + input.Position.X - start.X),
+                math.round(origin.Y.Offset + input.Position.Y - start.Y))
+        end)
+        listen(uis.InputEnded,function(input)
+            if held and (input == held or (held.UserInputType == types.MouseButton1
+                and input.UserInputType == types.MouseButton1)) then stop() end
+        end)
+        listen(uis.WindowFocusReleased,stop)
+        listen(frame.Parent:GetPropertyChangedSignal("Enabled"),stop)
+        frame.Destroying:Connect(function()
+            for _,connection in ipairs(connections) do connection:Disconnect() end
+        end)
+    end
 
 	utility.newObject = function(class, properties)
 		local object = newInstance(class)
@@ -636,22 +644,22 @@ do
 
 	function menu:init(tabs)
 		local Border = newObject("Frame", {
-			BackgroundColor3 = Color3.fromRGB(73,91,119);
-			BorderColor3 = Color3.fromRGB(9,13,22);
+			BackgroundColor3 = Color3.fromRGB(60, 60, 60);
+			BorderColor3 = Color3.fromRGB(12, 12, 12);
 			Position = UDim2.new(0, 500, 0, 300);
 			Size = UDim2.new(0, 658, 0, 558);
 			Parent = _screenGui
 		})
 		local Border2 = newObject("Frame", {
-			BackgroundColor3 = Color3.fromRGB(36,46,66);
-			BorderColor3 = Color3.fromRGB(36,46,66);
+			BackgroundColor3 = Color3.fromRGB(40, 40, 40);
+			BorderColor3 = Color3.fromRGB(40, 40, 40);
 			Position = UDim2.new(0, 2, 0, 2);
 			Size = UDim2.new(1, -4, 1, -4);
 			Parent = Border;
 		})
 		local Background = newObject("ImageLabel", {
 			BackgroundColor3 = Color3.fromRGB(255, 255, 255);
-			BorderColor3 = Color3.fromRGB(73,91,119);
+			BorderColor3 = Color3.fromRGB(60, 60, 60);
 			Position = UDim2.new(0, 3, 0, 3);
 			Size = UDim2.new(1, -6, 1, -6);
 			Image = "rbxassetid://15453092054";
@@ -660,7 +668,7 @@ do
 			Parent = Border2
 		})
 		local TabHolder = newObject("Frame", {
-			BackgroundColor3 = Color3.fromRGB(9,13,22);
+			BackgroundColor3 = Color3.fromRGB(12, 12, 12);
 			BackgroundTransparency = 1.000;
 			BorderColor3 = Color3.fromRGB(0, 0, 0);
 			BorderSizePixel = 0;
@@ -674,7 +682,7 @@ do
 			Parent = TabHolder
 		})
 		local TopGap = newObject("Frame", {
-			BackgroundColor3 = Color3.fromRGB(9,13,22);
+			BackgroundColor3 = Color3.fromRGB(12, 12, 12);
 			BorderColor3 = Color3.fromRGB(0, 0, 0);
 			BorderSizePixel = 0;
 			Size = UDim2.new(0, 73, 0, 14);
@@ -689,7 +697,7 @@ do
 			Parent = TopGap
 		})
 		local TopSideFix2 = newObject("Frame", {
-			BackgroundColor3 = Color3.fromRGB(36,46,66);
+			BackgroundColor3 = Color3.fromRGB(40, 40, 40);
 			BorderColor3 = Color3.fromRGB(0, 0, 0);
 			BorderSizePixel = 0;
 			Position = UDim2.new(1, 0, 0, 0);
@@ -697,7 +705,7 @@ do
 			Parent = TopSideFix
 		})
 		local BottomGap = newObject("Frame", {
-			BackgroundColor3 = Color3.fromRGB(9,13,22);
+			BackgroundColor3 = Color3.fromRGB(12, 12, 12);
 			BorderColor3 = Color3.fromRGB(0, 0, 0);
 			BorderSizePixel = 0;
 			Position = UDim2.new(0, 0, 1, -22);
@@ -713,7 +721,7 @@ do
 			Parent = BottomGap
 		})
 		local BottomSideFix2 = newObject("Frame", {
-			BackgroundColor3 = Color3.fromRGB(36,46,66);
+			BackgroundColor3 = Color3.fromRGB(40, 40, 40);
 			BorderColor3 = Color3.fromRGB(0, 0, 0);
 			BorderSizePixel = 0;
 			Position = UDim2.new(1, 0, 0, 0);
@@ -722,7 +730,7 @@ do
 		})
 		local TopBar_2 = newObject("ImageLabel", {
 			BackgroundColor3 = Color3.fromRGB(255, 255, 255);
-			BorderColor3 = Color3.fromRGB(9,13,22);
+			BorderColor3 = Color3.fromRGB(12, 12, 12);
 			Position = UDim2.new(0, 1, 0, 1);
 			Size = UDim2.new(1, -2, 0, 2);
 			ZIndex = 2;
@@ -739,7 +747,7 @@ do
 			Parent = TopBar_2
 		})
 
-		utility.setDraggable(Border)
+		
 
 		local new_window = {
 			frame = Border,
@@ -753,6 +761,7 @@ do
 		new_window.zoom = Instance.new("UIScale")
 		new_window.zoom.Parent = Border
 		new_window:Place(500,300)
+		utility.setDraggable(new_window)
 
 		local window_tabs = new_window.tabs
 		local is_first_tab = true
@@ -772,8 +781,8 @@ do
 			is_open = false
 		}
 
-        local Button = newObject("Frame", {
-            BackgroundColor3 = Color3.fromRGB(9,13,22);
+        local Button = newObject("TextButton", {Text="", AutoButtonColor=false,
+            BackgroundColor3 = Color3.fromRGB(12, 12, 12);
             BorderColor3 = Color3.fromRGB(0, 0, 0);
             BorderSizePixel = 0;
             Size = UDim2.new(0, 73, 0, 64);
@@ -790,7 +799,7 @@ do
             Parent = Button
         })
         local BottomBar2 = newObject("Frame", {
-            BackgroundColor3 = Color3.fromRGB(36,46,66);
+            BackgroundColor3 = Color3.fromRGB(40, 40, 40);
             BorderColor3 = Color3.fromRGB(0, 0, 0);
             BorderSizePixel = 0;
             Position = UDim2.new(0, 0, 0, -1);
@@ -820,7 +829,7 @@ do
             Parent = Button
         })
         local TopBar2 = newObject("Frame", {
-            BackgroundColor3 = Color3.fromRGB(36,46,66);
+            BackgroundColor3 = Color3.fromRGB(40, 40, 40);
             BorderColor3 = Color3.fromRGB(0, 0, 0);
             BorderSizePixel = 0;
             Position = UDim2.new(0, 0, 0, 1);
@@ -837,7 +846,7 @@ do
             Parent = Button
         })
         local SideBar2 = newObject("Frame", {
-            BackgroundColor3 = Color3.fromRGB(36,46,66);
+            BackgroundColor3 = Color3.fromRGB(40, 40, 40);
             BorderColor3 = Color3.fromRGB(0, 0, 0);
             BorderSizePixel = 0;
             Position = UDim2.new(1, 0, 0, 0);
@@ -856,14 +865,9 @@ do
 			Parent = self.background
 		})
 
-		Button.InputBegan:Connect(function(input, gpe)
-			if gpe then return end
-			local inputType = input.UserInputType
-			if inputType == Enum.UserInputType.MouseButton1 or inputType == Enum.UserInputType.Touch then
-				if self.active_tab == int then return end
-				self:_setActiveTab(int)
-			end
-		end)
+		Button.Activated:Connect(function() if utility.menuMoved then return end 
+            if self.active_tab ~= int then self:_setActiveTab(int) end
+        end)
 
 		Button.MouseEnter:Connect(function()
 			if self.active_tab == int then return end
@@ -921,14 +925,14 @@ do
 
 	function tab:newSection(info)
 		local Section = newObject("Frame", {
-			BackgroundColor3 = Color3.fromRGB(9,13,22);
+			BackgroundColor3 = Color3.fromRGB(12, 12, 12);
 			BorderColor3 = Color3.fromRGB(0, 0, 0);
 			BorderSizePixel = 0;
 			Size = UDim2.new(0.5, -9, info.scale, -9);
 			Parent = self.frame
 		})
 		local Inside = newObject("Frame", {
-			BackgroundColor3 = Color3.fromRGB(36,46,66);
+			BackgroundColor3 = Color3.fromRGB(40, 40, 40);
 			BorderColor3 = Color3.fromRGB(0, 0, 0);
 			BorderSizePixel = 0;
 			Position = UDim2.new(0, 1, 0, 1);
@@ -1129,10 +1133,10 @@ local window = menu:init(
 local rage = window:getTab(1)
 
 local palette = {
-	Lime = Color3.fromRGB(169,230,106),
-	Gold = Color3.fromRGB(255,203,106),
-	Ice = Color3.fromRGB(110,216,255),
-	Rose = Color3.fromRGB(255,111,163),
+	Lime = Color3.fromRGB(165,203,72),
+	Gold = Color3.fromRGB(249,202,67),
+	Ice = Color3.fromRGB(90,197,245),
+	Rose = Color3.fromRGB(255,75,170),
 }
 
 -- One source of defaults for HUD, editable swatches and renderer fallbacks.
@@ -1200,8 +1204,8 @@ do
 end
 
 local showMark = true
-local ink = Color3.fromRGB(225,233,248)
-local dim = Color3.fromRGB(154,170,196)
+local ink = Color3.fromRGB(208,208,208)
+local dim = Color3.fromRGB(145,145,145)
 
 -- Shared HUD surfaces and watermark sweep.
 local uiFx = {animated = true}
@@ -1222,11 +1226,11 @@ do
 		return uiFx.sweep(bar)
 	end
 	function uiFx.surface(parent, opacity)
-		parent.BackgroundColor3 = Color3.fromRGB(30,39,58)
+		parent.BackgroundColor3 = Color3.fromRGB(24,24,32)
 		parent.BackgroundTransparency = 1 - opacity
 		new("UICorner", {CornerRadius = UDim.new(0,4), Parent = parent})
-		new("UIGradient", {Rotation = 90, Color = ColorSequence.new(white,Color3.fromRGB(106,116,146)), Parent = parent})
-		return new("UIStroke", {Thickness = 1, Color = Color3.fromRGB(116,154,202), Transparency = 0.55,
+		new("UIGradient", {Rotation = 90, Color = ColorSequence.new(white,Color3.fromRGB(124,127,148)), Parent = parent})
+		return new("UIStroke", {Thickness = 1, Color = Color3.fromRGB(89,86,103), Transparency = 0.55,
 			ApplyStrokeMode = Enum.ApplyStrokeMode.Border, Parent = parent})
 	end
 	function uiFx.theme()
@@ -1279,13 +1283,13 @@ end
 local function button(parent,text,x,y,w)
 	local b = utility.newObject("TextButton", {
 		AutoButtonColor = false, Text = "", Font = Enum.Font.SourceSansBold,
-		TextSize = 14, TextColor3 = ink, BackgroundColor3 = Color3.fromRGB(44,56,78),
+		TextSize = 14, TextColor3 = ink, BackgroundColor3 = Color3.fromRGB(45,45,45),
 		BorderColor3 = Color3.new(0,0,0), Position = UDim2.fromOffset(x,y),
 		Size = UDim2.fromOffset(w,22), Parent = parent,
 	})
 	bevel(b,255,194)
 	b.MouseEnter:Connect(function() b.BackgroundColor3 = Color3.fromRGB(56,56,56) end)
-	b.MouseLeave:Connect(function() b.BackgroundColor3 = Color3.fromRGB(44,56,78) end)
+	b.MouseLeave:Connect(function() b.BackgroundColor3 = Color3.fromRGB(45,45,45) end)
 	return locale.bind(b, text)
 end
 
@@ -1317,14 +1321,14 @@ bevel(track,190,255)
 local fill = utility.newObject("Frame", {BorderSizePixel = 0,Parent = track})
 bevel(fill,255,165)
 local function renderBlur()
-	blurTick.BackgroundColor3 = blurOn and accent or Color3.fromRGB(73,91,119)
+	blurTick.BackgroundColor3 = blurOn and accent or Color3.fromRGB(60,60,60)
 	fill.BackgroundColor3 = blurOn and accent or dim
 	fill.Size = UDim2.fromScale(blurStrength / 32,1)
 	caption.TextColor3 = blurOn and ink or dim
 	readout.Text = tostring(blurStrength) .. locale.text(" px")
 end
 renderBlur()
-toggle.Activated:Connect(function()
+toggle.Activated:Connect(function() if utility.menuMoved then return end 
 	blurOn = not blurOn
 	window:SetBlur(blurStrength)
 	renderBlur()
@@ -1407,7 +1411,7 @@ local function createHud()
 	end
 
 	local regular, bold = Enum.Font.SourceSans, Enum.Font.SourceSansBold
-	local white = Color3.fromRGB(239,246,255)
+	local white = Color3.fromRGB(234, 232, 238)
 	local function measure(value, size, font)
 		return textService:GetTextSize(value, size, font, Vector2.new(4096, 100)).X
 	end
@@ -1744,7 +1748,7 @@ local function createHud()
 
 	local gear = window:getTab(5)
 	local resetPositions = button(look.content, "Reset HUD positions", 14, 155, 223)
-	resetPositions.Activated:Connect(function()
+	resetPositions.Activated:Connect(function() if utility.menuMoved then return end 
 		finishDrag()
 		watermark.position, notices.position = nil, nil
 		layoutHud()
@@ -1756,7 +1760,7 @@ local function createHud()
 	function api.preview()
 		notify("Preview", "head", 114, 0, true)
 	end
-	preview.Activated:Connect(api.preview)
+	preview.Activated:Connect(function() if utility.menuMoved then return end  api.preview() end)
 
 	local function updateHitToggle()
 		hitToggle.Text = locale.text(hitEnabled and "Hit notifications   [on]" or "Hit notifications   [off]")
@@ -1770,7 +1774,7 @@ local function createHud()
 		layoutHud()
 		if extras then extras.syncLogs() end
 	end
-	hitToggle.Activated:Connect(function() api.setLogs(not hitEnabled) end)
+	hitToggle.Activated:Connect(function() if utility.menuMoved then return end  api.setLogs(not hitEnabled) end)
 	local function copyPosition(pos)
 		if type(pos) ~= "table" then return nil end
 		if not validNumber(pos.x) or not validNumber(pos.y) or pos.x > 1 or pos.y > 1 then return nil end
@@ -1829,8 +1833,8 @@ local function createPanels()
 	local world = game:GetService("Workspace")
 	local player = game:GetService("Players").LocalPlayer
 	local screen = window.frame.Parent
-	local dark = Color3.fromRGB(14,19,30)
-	local gray = Color3.fromRGB(51,64,87)
+	local dark = Color3.fromRGB(15,15,15)
+	local gray = Color3.fromRGB(54,54,54)
 	local function listen(signal, fn)
 		table.insert(connections, signal:Connect(fn))
 	end
@@ -1879,7 +1883,7 @@ local function createPanels()
 	end
 	function Panel:action(text,fn)
 		local b = button(self.body,text,8,self:space(29),222)
-		b.Activated:Connect(fn)
+		b.Activated:Connect(function(...) if not utility.menuMoved then fn(...) end end)
 		return b
 	end
 
@@ -2071,13 +2075,13 @@ local function createPanels()
 			b.BorderColor3=black
 			b.MouseEnter:Connect(function() b.BorderColor3=white end)
 			b.MouseLeave:Connect(function() b.BorderColor3=black end)
-			b.Activated:Connect(function() if active then choose(value) end end)
+			b.Activated:Connect(function() if utility.menuMoved then return end  if active then choose(value) end end)
 		end
-		pad(190,12,34,15).Activated:Connect(function() if active then choose(previous) end end)
-		reset.Activated:Connect(function() if active then choose(active.initial) end end)
-		cancel.Activated:Connect(function() picker.close(false) end)
-		accept.Activated:Connect(function() picker.close(true) end)
-		sheet.Activated:Connect(function() picker.close(false) end)
+		pad(190,12,34,15).Activated:Connect(function() if utility.menuMoved then return end  if active then choose(previous) end end)
+		reset.Activated:Connect(function() if utility.menuMoved then return end  if active then choose(active.initial) end end)
+		cancel.Activated:Connect(function() if utility.menuMoved then return end  picker.close(false) end)
+		accept.Activated:Connect(function() if utility.menuMoved then return end  picker.close(true) end)
+		sheet.Activated:Connect(function() if utility.menuMoved then return end  picker.close(false) end)
 		return picker
 	end
 	local picker=createColorPicker()
@@ -2098,7 +2102,7 @@ local function createPanels()
 		end
 		tap.MouseEnter:Connect(function() tap.BorderColor3=accent end)
 		tap.MouseLeave:Connect(function() tap.BorderColor3=Color3.new(0,0,0) end)
-		tap.Activated:Connect(function() picker.open(f) end)
+		tap.Activated:Connect(function() if utility.menuMoved then return end  picker.open(f) end)
 		f.paint()
 		return f
 	end
@@ -2122,7 +2126,7 @@ local function createPanels()
 		SkeetWidgets[#SkeetWidgets+1]={kind="check",tab=self.tab,panel=self.title,text=text,field=f}
 		if hex then SkeetWidgets[#SkeetWidgets+1]={kind="color",tab=self.tab,panel=self.title,text=text,field=f.color} end
 		onPaint(f.paint)
-		b.Activated:Connect(function() f:set(not f.value) end)
+		b.Activated:Connect(function() if utility.menuMoved then return end  f:set(not f.value) end)
 		return f
 	end
 	function Panel:swatch(text,key)
@@ -2191,8 +2195,8 @@ local function createPanels()
 			local index = table.find(items,f.value)
 			f:set(items[(index-1+delta)%#items+1])
 		end
-		left.Activated:Connect(function() step(-1) end)
-		nextItem.Activated:Connect(function() step(1) end)
+		left.Activated:Connect(function() if utility.menuMoved then return end  step(-1) end)
+		nextItem.Activated:Connect(function() if utility.menuMoved then return end  step(1) end)
 		SkeetWidgets[#SkeetWidgets+1]={kind="choice",tab=self.tab,panel=self.title,text=text,field=f}
 		onPaint(f.paint)
 		return f
@@ -2238,7 +2242,7 @@ local function createPanels()
 		Text="", Active=true, AutoButtonColor=false, BackgroundTransparency=1, Visible=false,
 		Size=UDim2.fromScale(1,1), ZIndex=30, Parent=screen,
 	})
-	local popup = drawRect(screen,0,0,134,94,Color3.fromRGB(23,31,46))
+	local popup = drawRect(screen,0,0,134,94,Color3.fromRGB(25,25,25))
 	popup.Name="BindModes"
 	popup.BorderSizePixel=1
 	popup.BorderColor3=Color3.new(0,0,0)
@@ -2259,7 +2263,7 @@ local function createPanels()
 		if api.particlePage then api.particlePage(false) end
 		dismiss()
 	end
-	shield.Activated:Connect(function() if selected then dismiss() end end)
+	shield.Activated:Connect(function() if utility.menuMoved then return end  if selected then dismiss() end end)
 	shield.MouseButton2Click:Connect(function() if selected then dismiss() end end)
 	local function startCapture(item)
 		if unloaded or not menuOpen then return end
@@ -2273,7 +2277,7 @@ local function createPanels()
 		keyButton.Text=capture==menuBind and locale.text(captureHint or "[...]") or keyText(menuKey)
 		keyButton.TextColor3=capture==menuBind and ink or accent
 	end
-	keyButton.Activated:Connect(function() startCapture(menuBind) end)
+	keyButton.Activated:Connect(function() if utility.menuMoved then return end  startCapture(menuBind) end)
 	onPaint(menuBind.paint)
 	local function showModes(item)
 		if unloaded or not menuOpen then return end
@@ -2309,7 +2313,7 @@ local function createPanels()
 		options[mode]=row
 		row.MouseEnter:Connect(function() row.BackgroundColor3=gray end)
 		row.MouseLeave:Connect(function() row.BackgroundColor3=popup.BackgroundColor3 end)
-		row.Activated:Connect(function()
+		row.Activated:Connect(function() if utility.menuMoved then return end 
 			local item=selected
 			dismiss()
 			if item then item.mode:set(mode) end
@@ -2351,7 +2355,7 @@ local function createPanels()
 			hover=false
 			item.paint()
 		end)
-		box.Activated:Connect(function() startCapture(item) end)
+		box.Activated:Connect(function() if utility.menuMoved then return end  startCapture(item) end)
 		box.MouseButton2Click:Connect(function() showModes(item) end)
 		table.insert(bindings,item)
 		SkeetWidgets[#SkeetWidgets+1]={kind="binding",tab=self.tab,panel=self.title,text=item.title,field=key,item=item}
@@ -2740,13 +2744,13 @@ local function createPanels()
 				ColorSequenceKeypoint.new(1,Color3.fromHex(preset.colors[swatches[3]])),
 			})})
 			choices[i]=b
-			b.Activated:Connect(function() fx.preset(index) end)
+			b.Activated:Connect(function() if utility.menuMoved then return end  fx.preset(index) end)
 		end
 		local actionY=actions:space(30)
 		local toggleAll=button(actions.body,"",8,actionY,108)
 		local resetAll=button(actions.body,"Reset",122,actionY,108)
-		toggleAll.Activated:Connect(function() master:set(not master.value) end)
-		resetAll.Activated:Connect(function() fx.reset() end)
+		toggleAll.Activated:Connect(function() if utility.menuMoved then return end  master:set(not master.value) end)
+		resetAll.Activated:Connect(function() if utility.menuMoved then return end  fx.reset() end)
 		local back=actions:action("<  Back to settings",function() api.particlePage(false) end)
 		local function paintChoices()
 			for i,preset in ipairs(presets) do
@@ -4042,9 +4046,9 @@ local function adjustZoom(step)
 	requested = math.clamp(actual + step,75,175)
 	fitMenu()
 end
-smaller.Activated:Connect(function() adjustZoom(-5) end)
-larger.Activated:Connect(function() adjustZoom(5) end)
-resetZoom.Activated:Connect(function()
+smaller.Activated:Connect(function() if utility.menuMoved then return end  adjustZoom(-5) end)
+larger.Activated:Connect(function() if utility.menuMoved then return end  adjustZoom(5) end)
+resetZoom.Activated:Connect(function() if utility.menuMoved then return end 
 	requested = 100
 	fitMenu()
 end)
@@ -4081,7 +4085,7 @@ local status = label(panel,"Type a name and press Enter",20,358,212)
 status.TextWrapped = true
 status.Size = UDim2.fromOffset(212,39)
 status.TextColor3 = dim
-fresh.Activated:Connect(function()
+fresh.Activated:Connect(function() if utility.menuMoved then return end 
 	nameBox.Text = ""
 	nameBox:CaptureFocus()
 	locale.bind(status, "Type a name and press Enter")
@@ -4168,12 +4172,12 @@ local function applyAppearance()
 	highlight()
 end
 for key,b in pairs(swatches) do
-	b.Activated:Connect(function()
+	b.Activated:Connect(function() if utility.menuMoved then return end 
 		themeName = key
 		applyAppearance()
 	end)
 end
-markButton.Activated:Connect(function()
+markButton.Activated:Connect(function() if utility.menuMoved then return end 
 	showMark = not showMark
 	applyAppearance()
 end)
@@ -4188,7 +4192,7 @@ do
 			local line = utility.newObject("Frame", {BorderSizePixel = 0, Position = UDim2.new(0,0,1,-2),
 				Size = UDim2.new(1,0,0,2), Parent = b})
 			table.insert(languageButtons, {code = code, button = b, line = line})
-			b.Activated:Connect(function()
+			b.Activated:Connect(function() if utility.menuMoved then return end 
 				if unloaded or code == locale.code then return end
 				locale.use(code)
 				applyAppearance()
@@ -4220,7 +4224,7 @@ local function redraw()
 			Font = Enum.Font.SourceSans, TextSize = 14, Text = "  " .. name, Parent = list,
 		})
 		rows[name] = row
-		row.Activated:Connect(function()
+		row.Activated:Connect(function() if utility.menuMoved then return end 
 			nameBox.Text = name
 			locale.bind(status, "Selected: %s", name)
 			highlight()
@@ -4300,9 +4304,9 @@ local function act(action)
 		commit(items,"Saved: %s", name)
 	end
 end
-save.Activated:Connect(function() act("Save") end)
-loadButton.Activated:Connect(function() act("Load") end)
-remove.Activated:Connect(function() act("Delete") end)
+save.Activated:Connect(function() if utility.menuMoved then return end  act("Save") end)
+loadButton.Activated:Connect(function() if utility.menuMoved then return end  act("Load") end)
+remove.Activated:Connect(function() if utility.menuMoved then return end  act("Delete") end)
 redraw()
 
 nameBox.FocusLost:Connect(function(enterPressed)
@@ -4311,7 +4315,7 @@ nameBox.FocusLost:Connect(function(enterPressed)
 	if enterPressed and not unloaded then act("Save") end
 end)
 local refresh = button(panel,"Refresh",20,395,212)
-refresh.Activated:Connect(function()
+refresh.Activated:Connect(function() if utility.menuMoved then return end 
 	pending = nil
 	if disk then
 		local ok, items = pcall(readProfiles)
@@ -4333,7 +4337,7 @@ guideText.TextYAlignment = Enum.TextYAlignment.Top
 guideText.TextColor3 = dim
 guideText.Size = UDim2.fromOffset(220,190)
 local unloadButton = button(panel,"Unload",20,427,212)
-unloadButton.Activated:Connect(function()
+unloadButton.Activated:Connect(function() if utility.menuMoved then return end 
 	window:Unload()
 end)
 
@@ -5050,7 +5054,7 @@ do
     local _reloadBg = Instance.new("Frame")
     _reloadBg.Size = UDim2.new(1, 0, 0, 6)
     _reloadBg.Position = UDim2.new(0, 0, 0.5, -3)
-    _reloadBg.BackgroundColor3 = Color3.fromRGB(18,24,37)
+    _reloadBg.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
     _reloadBg.BorderSizePixel = 0
     _reloadBg.Parent = _reloadHolder
     local _bgCorner = Instance.new("UICorner"); _bgCorner.CornerRadius = UDim.new(1,0); _bgCorner.Parent = _reloadBg
@@ -7579,11 +7583,11 @@ local function CreateArmorGUI()
     ArmorInfoGUI.DisplayOrder = 999
 
     local Theme = Library and Library.Theme or {
-        Background = Color3.fromRGB(16,22,34),
-        Border = Color3.fromRGB(9,13,22),
-        Outline = Color3.fromRGB(56,73,99),
+        Background = Color3.fromRGB(14, 17, 15),
+        Border = Color3.fromRGB(12, 12, 12),
+        Outline = Color3.fromRGB(42, 49, 45),
         Accent = palette.Lime,
-        Text = Color3.fromRGB(236,243,255),
+        Text = Color3.fromRGB(235, 235, 235),
         ["Text Stroke"] = Color3.fromRGB(0, 0, 0),
     }
 
